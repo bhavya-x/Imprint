@@ -1,0 +1,30 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+
+# Module build directories
+**/build/
+
+# Generated files
+**/generated/
+
+# Keystore
+*.jks
+*.keystore
+
+# Models — too large to commit; document download instructions in README
+app/src/main/assets/models/*.onnx
+app/src/main/assets/models/*.tflite
+app/src/main/assets/models/*.bin
+app/src/main/assets/models/*.model
+
+# sqlite-vec AAR (downloaded separately)
+app/libs/*.aar
