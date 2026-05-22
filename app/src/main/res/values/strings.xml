@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhotoMemory</string>
+
+    <string name="permission_required_title">Permission required</string>
+    <string name="permission_required_message">
+        PhotoMemory needs access to your photos so it can build a fully on-device search index.
+        Nothing leaves your phone.
+    </string>
+
+    <string name="grant_permission">Grant access</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_faces">People</string>
+    <string name="tab_indexing">Indexing</string>
+</resources>

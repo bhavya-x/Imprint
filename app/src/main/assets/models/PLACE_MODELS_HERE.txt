@@ -1,0 +1,13 @@
+Place your on-device ML models here. See ../../../../../README.md for export instructions.
+
+Required files:
+
+  - siglip_image_encoder_int8.onnx
+  - siglip_text_encoder_int8.onnx
+  - siglip_tokenizer.model       (or vocab.txt — either format is supported)
+  - mobilefacenet_int8.onnx
+  - face_detection_short_range.tflite
+
+If a model is missing, the corresponding feature (search / face clustering / etc.) will fail at
+runtime with a clear error. No model will ever be downloaded by the app — all models ship
+in-APK.

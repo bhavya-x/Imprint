@@ -1,0 +1,5 @@
+Place the sqlite-vec Android AAR here, e.g. `sqlite-vec-android-0.1.6.aar`.
+
+Download from: https://github.com/asg017/sqlite-vec/releases
+
+The app `build.gradle.kts` uses `fileTree("dir" to "libs")` to pick up any AAR placed here.
