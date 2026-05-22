@@ -30,6 +30,7 @@ hilt-work = "1.2.0"
 # Database
 room = "2.6.1"
 sqlite = "2.4.0"
+requery-sqlite = "3.49.0"
 
 # WorkManager
 workmanager = "2.9.1"
@@ -40,7 +41,7 @@ coil = "2.7.0"
 # ML
 onnxruntime = "1.19.2"
 mediapipe = "0.10.18"
-mlkit-text-recognition = "19.0.1"
+mlkit-text-recognition = "16.0.0"
 
 # Testing
 junit = "4.13.2"
@@ -89,6 +90,7 @@ androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-sqlite = { module = "androidx.sqlite:sqlite", version.ref = "sqlite" }
 androidx-sqlite-framework = { module = "androidx.sqlite:sqlite-framework", version.ref = "sqlite" }
+requery-sqlite = { module = "com.github.requery:sqlite-android", version.ref = "requery-sqlite" }
 
 # WorkManager
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workmanager" }
@@ -98,7 +100,7 @@ coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 
 # ML
 onnxruntime-android = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
-onnxruntime-extensions = { module = "com.microsoft.onnxruntime:onnxruntime-extensions-android", version = "0.10.1" }
+onnxruntime-extensions = { module = "com.microsoft.onnxruntime:onnxruntime-extensions-android", version = "0.13.0" }
 mediapipe-tasks-vision = { module = "com.google.mediapipe:tasks-vision", version.ref = "mediapipe" }
 mlkit-text-recognition = { module = "com.google.mlkit:text-recognition", version.ref = "mlkit-text-recognition" }
 

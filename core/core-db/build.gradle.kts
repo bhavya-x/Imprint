@@ -48,6 +48,7 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.sqlite)
     implementation(libs.androidx.sqlite.framework)
+    implementation(libs.requery.sqlite)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

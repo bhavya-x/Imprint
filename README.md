@@ -73,15 +73,28 @@ Place the following files in `app/src/main/assets/models/`:
 
 Export instructions are below.
 
-### 3. Stage the sqlite-vec AAR
+### 3. Stage the sqlite-vec native libraries
 
-Download the latest stable AAR from the
-[sqlite-vec releases](https://github.com/asg017/sqlite-vec/releases) page and drop the file into
-`app/libs/`. The app's `build.gradle.kts` uses `fileTree("dir" to "libs", "include" to ["*.aar"])`
-so any AAR placed there is picked up automatically.
+Download the four `loadable-android-*` archives from the
+[sqlite-vec releases](https://github.com/asg017/sqlite-vec/releases) page (v0.1.9 or later).
+Each archive contains a `vec0.so` file. Rename it to `libsqlitevec.so` and place it in
+`app/src/main/jniLibs/<abi>/`:
 
-If you don't yet have the AAR, the app **will compile but crash on first DB open** with a clear
-error from `SqliteVecBootstrap`. Vector search will not work until the AAR is present.
+```
+app/src/main/jniLibs/
+├── arm64-v8a/
+│   └── libsqlitevec.so        ← from loadable-android-aarch64
+├── armeabi-v7a/
+│   └── libsqlitevec.so        ← from loadable-android-armv7a
+├── x86_64/
+│   └── libsqlitevec.so        ← from loadable-android-x86_64
+└── x86/
+    └── libsqlitevec.so        ← from loadable-android-i686
+```
+
+The app loads this library via `System.loadLibrary("sqlitevec")` in `SqliteVecBootstrap`.
+If the `.so` files are missing, the app **will compile but crash on first DB open** with a clear
+error from `SqliteVecBootstrap`. Vector search will not work until the native libs are present.
 
 ### 4. Build and install
 
@@ -125,8 +138,8 @@ Make sure the resulting models accept these inputs / produce these outputs:
 
 | Model | Input | Output |
 | --- | --- | --- |
-| `siglip_image_encoder_int8.onnx` | `pixel_values: float32[1,3,224,224]` | `[1, 512]` image embedding |
-| `siglip_text_encoder_int8.onnx` | `input_ids: int64[1,64]`, `attention_mask: int64[1,64]` | `[1, 512]` text embedding |
+| `siglip_image_encoder_int8.onnx` | `pixel_values: float32[1,3,224,224]` | `[1, 768]` image embedding |
+| `siglip_text_encoder_int8.onnx` | `input_ids: int64[1,64]`, `attention_mask: int64[1,64]` | `[1, 768]` text embedding |
 
 If your export uses different dimensions, update `core/core-db/.../AppDatabase.kt` `VecDimensions.CLIP`.
 
@@ -234,14 +247,16 @@ Most knobs live in code so they're easy to find but compile-time safe:
 ## Troubleshooting
 
 **"sqlite-vec native library not found"**
-The AAR is missing from `app/libs/`. Re-download from the
-[sqlite-vec releases page](https://github.com/asg017/sqlite-vec/releases) and re-sync Gradle.
+The `libsqlitevec.so` files are missing from `app/src/main/jniLibs/`. Download the
+`loadable-android-*` archives from the
+[sqlite-vec releases page](https://github.com/asg017/sqlite-vec/releases), rename `vec0.so` to
+`libsqlitevec.so`, and place into the correct ABI subdirectory. Re-sync Gradle.
 
 **`vec_version()` smoke test fails**
-The AAR loaded but the extension wasn't registered with the SQLite connection. This usually means
-the AAR version is incompatible with your Android SQLite version. Try a newer AAR; the
-`SqliteVecBootstrap` shim probes three known init-class names — add yours if the new AAR uses a
-different package.
+The native library loaded but the extension wasn't registered with the SQLite connection. This
+usually means the `.so` version is incompatible with your Android SQLite version. Try a newer
+release; the `SqliteVecBootstrap` shim probes three known init-class names — add yours if a
+future version uses a different package.
 
 **Embedding shape mismatch on first search**
 The SigLIP model you exported has a different output dimensionality than the default 512.

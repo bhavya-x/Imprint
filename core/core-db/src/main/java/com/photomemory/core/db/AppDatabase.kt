@@ -18,6 +18,7 @@ import com.photomemory.core.db.entity.OcrTokenEntity
 import com.photomemory.core.db.entity.PhotoEntity
 import com.photomemory.core.db.entity.PhotoFtsEntity
 import com.photomemory.core.db.vec.SqliteVecBootstrap
+import com.photomemory.core.db.vec.VecEnabledSQLiteOpenHelperFactory
 import com.photomemory.core.util.Logger
 
 @Database(
@@ -48,7 +49,12 @@ abstract class AppDatabase : RoomDatabase() {
             // sqlite-vec native lib MUST be loaded before any DB operation. This is idempotent.
             SqliteVecBootstrap.loadNativeLibrary()
 
+            val extensionPath = SqliteVecBootstrap.extensionPath(context)
+
             return Room.databaseBuilder(context, AppDatabase::class.java, DB_NAME)
+                // Custom factory that loads sqlite-vec via requery's native JNI
+                // loadExtension() during onConfigure — before Room opens the DB.
+                .openHelperFactory(VecEnabledSQLiteOpenHelperFactory(extensionPath))
                 .addCallback(VecCallback())
                 .fallbackToDestructiveMigration()
                 .build()
@@ -58,7 +64,9 @@ abstract class AppDatabase : RoomDatabase() {
             override fun onOpen(db: SupportSQLiteDatabase) {
                 super.onOpen(db)
                 runCatching {
-                    SqliteVecBootstrap.registerExtension(db)
+                    // Smoke test — extension was loaded by the factory in onConfigure.
+                    SqliteVecBootstrap.verifyExtension(db)
+
                     // The vec virtual tables are created idempotently — they survive across opens.
                     db.execSQL(
                         """
@@ -86,7 +94,7 @@ abstract class AppDatabase : RoomDatabase() {
 
 object VecDimensions {
     /** Must match SigLIP image/text encoder output dimensionality. */
-    const val CLIP = 512
+    const val CLIP = 768
 
     /** MobileFaceNet output dimensionality. */
     const val FACE = 128

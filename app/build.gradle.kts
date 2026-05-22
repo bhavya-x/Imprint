@@ -17,10 +17,10 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // We rely on system libsqlite3.so for Room, and on the sqlite-vec AAR for the vec
-        // extension. The AAR ships native libs for all standard ABIs.
+        // We rely on system libsqlite3.so for Room, and on the sqlite-vec native .so files
+        // placed in app/src/main/jniLibs/<abi>/libsqlitevec.so for vector search.
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
         }
     }
 
@@ -102,11 +102,11 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     // -----------------------------------------------------------------------------------------
-    // sqlite-vec AAR — download from https://github.com/asg017/sqlite-vec/releases and place
-    // the file at app/libs/sqlite-vec-android-x.y.z.aar. The line below tolerates "no AAR yet"
-    // builds at the cost of failing at runtime when vec is touched. See README for setup.
+    // sqlite-vec native libs are placed in app/src/main/jniLibs/<abi>/libsqlitevec.so.
+    // Download the loadable-android-* archives from
+    // https://github.com/asg017/sqlite-vec/releases, rename vec0.so → libsqlitevec.so,
+    // and place into jniLibs/{arm64-v8a,armeabi-v7a,x86_64,x86}/. See README for setup.
     // -----------------------------------------------------------------------------------------
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.aar"))))
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit.ext)

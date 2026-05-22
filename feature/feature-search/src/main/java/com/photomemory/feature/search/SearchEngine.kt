@@ -77,8 +77,9 @@ class SearchEngine @Inject constructor(
             matched
         } else emptyList()
 
-        if (parsed.dateRange != null) {
-            val datePhotoIds = photoDao.getIdsByDateRange(parsed.dateRange.start, parsed.dateRange.end).toSet()
+        val dateRange = parsed.dateRange
+        if (dateRange != null) {
+            val datePhotoIds = photoDao.getIdsByDateRange(dateRange.start, dateRange.end).toSet()
             applyFilter(candidateIds, datePhotoIds, firstFilterApplied)
             firstFilterApplied = true
         }

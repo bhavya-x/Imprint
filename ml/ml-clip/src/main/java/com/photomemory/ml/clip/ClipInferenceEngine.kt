@@ -72,7 +72,7 @@ class ClipInferenceEngine @Inject constructor(
         }
     }
 
-    /** Returns an L2-normalised 512-dim image embedding. */
+    /** Returns an L2-normalised 768-dim image embedding. */
     suspend fun embedImage(bitmap: Bitmap): FloatArray = withContext(dispatcher) {
         ensureInitialised()
         mutex.withLock {
@@ -93,7 +93,7 @@ class ClipInferenceEngine @Inject constructor(
         }
     }
 
-    /** Returns an L2-normalised 512-dim text embedding. */
+    /** Returns an L2-normalised 768-dim text embedding. */
     suspend fun embedText(text: String, maxTokens: Int = 64): FloatArray = withContext(dispatcher) {
         ensureInitialised()
         mutex.withLock {
